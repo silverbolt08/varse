@@ -34,10 +34,13 @@ jobs:
 
       - run: npm test
 
+      # Build first: the route tests serve out/ the way Pages will. Then
+      # clear .next, or the e2e dev server trips over the production build.
+      - run: npx next build
+      - run: rm -rf .next
+
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-
-      - run: npx next build
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
