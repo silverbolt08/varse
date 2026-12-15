@@ -1,0 +1,23 @@
+A recruiter describes a role in plain language. Sommelier asks for what it
+genuinely needs, then returns a shortlist of five assessments that exist in the
+catalogue.
+
+The hard part is not the recommending. It is guaranteeing that every item
+returned is real. A recommender that occasionally invents a plausible product
+page is worse than no recommender at all, because the failure is invisible until
+someone clicks.
+
+## How the guarantee is enforced
+
+Every response leaves through a gatekeeper that re-resolves each recommendation
+against the catalogue before it is emitted. An off-catalogue result is not
+something this service can return — not because a prompt forbids it, but because
+no code path produces one.
+
+Measured across every evaluation run: **zero off-catalogue results.**
+
+## The pattern generalises
+
+The model chooses and speaks. Code enforces. Any recommendation system with a
+fixed inventory — parts, policies, courses, SKUs — can be built this way, and
+the guarantee is as strong as the catalogue is accurate.

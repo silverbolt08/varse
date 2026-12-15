@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Paper Storm. Colours from an office: photocopies, ballpoint, rubber stamps. */
+@theme {
+  --color-photocopy: #EDEEEA;
+  --color-toner: #000000;
+  --color-ballpoint: #1D2BD8;
+  --color-stamp: #D2281C;
+  --color-carbon: #8C9091; /* rules, edges, very large type only — never body text */
+
+  --font-display: 'Tanker', Impact, 'Arial Narrow', sans-serif;
+  --font-sans: 'Switzer', system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--color-photocopy);
+}
+
+body {
+  background-color: var(--color-photocopy);
+  color: var(--color-toner);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ballpoint);
+  color: var(--color-photocopy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ballpoint);
+  outline-offset: 3px;
+}
+
+/* The old way prints its failures as the scroll reaches each one. */
+html[data-scene='hero'] .failure {
+  opacity: 0.08;
+}
+html[data-scene='old-way'] .failure {
+  opacity: clamp(0.08, calc(var(--scene-t, 1) * 7 - var(--n) - 0.6), 1);
+}
+.failure {
+  transition: opacity 0.25s linear;
+}
+
+/* The entrance: a pile lands, Varse stamps it, the pile lifts away. */
+[data-entrance] {
+  /* Failsafe: if the script never runs, the overlay still leaves. */
+  animation: entrance-failsafe 0s linear 3.4s forwards;
+}
+html[data-entrance-played] [data-entrance] {
+  display: none;
+}
+[data-entrance][data-state='leaving'] {
+  transform: translateY(-104%) rotate(-2deg);
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.entrance-sheet {
+  animation: sheet-drop 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
+  animation-delay: calc(var(--i) * 38ms);
+}
+.entrance-stamp {
+  animation: stamp-in 0.18s cubic-bezier(0.5, 0, 1, 1) 1.35s both;
+}
+@keyframes sheet-drop {
+  from {
+    transform: translate(var(--fx), -120vh) rotate(var(--fr));
+  }
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+}
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) scale(1.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-7deg) scale(1);
+  }
+}
+@keyframes entrance-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* The sound toggle's bars breathe while sound is on. */
+.sound-bar {
+  animation: sound-bar 0.9s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+@keyframes sound-bar {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+/* The cursor: a fan over the pile, a stamp over the stream, a dot elsewhere. */
+@media (pointer: fine) {
+  html[data-cursor],
+  html[data-cursor] a,
+  html[data-cursor] button {
+    cursor: none;
+  }
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+.cursor[data-shown] {
+  opacity: 1;
+}
+.cursor > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  opacity: 0;
+  transition:
+    opacity 0.18s linear,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cursor-fan {
+  width: 76px;
+  height: 76px;
+  border: 1.5px dashed var(--color-toner);
+  border-radius: 50%;
+  translate: -50% -50%;
+  animation: fan-spin 1.1s linear infinite;
+}
+.cursor-fan::after {
+  content: '';
+  position: absolute;
+  inset: 50%;
+  width: 6px;
+  height: 6px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--color-toner);
+}
+.cursor-stamp {
+  width: 64px;
+  height: 36px;
+  translate: -50% -50%;
+  rotate: -7deg;
+  border: 3px solid var(--color-stamp);
+  outline: 1.5px solid var(--color-stamp);
+  outline-offset: -8px;
+}
+.cursor-dot {
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--color-toner);
+  outline: 1.5px solid var(--color-photocopy);
+}
+.cursor[data-mode='fan'] .cursor-fan,
+.cursor[data-mode='stamp'] .cursor-stamp,
+.cursor[data-mode='dot'] .cursor-dot {
+  opacity: 1;
+}
+.cursor[data-over='link'] .cursor-dot {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  outline: none;
+  border: 1.5px solid var(--color-ballpoint);
+}
+.cursor[data-over='link'] .cursor-fan,
+.cursor[data-over='link'] .cursor-stamp {
+  opacity: 0;
+}
+.cursor[data-over='link'][data-mode] .cursor-dot {
+  opacity: 1;
+}
+@keyframes fan-spin {
+  to {
+    rotate: 360deg;
+  }
+}

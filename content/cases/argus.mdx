@@ -1,0 +1,28 @@
+When a new supplier wants to be paid, somebody has to check they are who they
+say they are: that the GST certificate, PAN card, bank proof and address proof
+belong to the same real business, that the bank account is the company's own,
+that the company is not on a terrorism or sanctions list, and that it is not
+quietly connected to a vendor you already turned away.
+
+Argus does that check in about ten seconds for the Indian market. It reads the
+documents, cross-checks them against the submitted form, the GST registry, the
+UN and MHA watchlists and a graph of every vendor it has seen before, and then
+reaches one of four outcomes.
+
+## The four outcomes
+
+- **Rejected** — a hard fail: a cancelled or suspended GSTIN, a certificate GSTIN the registry gives to another company, a watchlist hit, a bank account or PAN shared with a vendor already rejected.
+- **Waiting for the vendor** — something only they can fix. They get a numbered list and a secure link, and when they reply only the affected checks run again, inside the same run.
+- **Waiting for staff** — anything uncertain: unreadable documents, partial name matches, editing software in a file's metadata, a possible watchlist match, links to other vendors.
+- **Approved** — every check passed.
+
+## Nothing is ever rejected on uncertainty
+
+That is the rule the whole system is built around. An ambiguous case is not a
+failure and not a guess; it is a hold, with the evidence laid out for whoever
+picks it up, and a required note when they decide.
+
+The language model turns each uploaded document into fields and rewrites the
+"here is what we still need" message in a readable tone. It decides nothing.
+Every outcome comes from rules a reviewer can read, and each rule's wording is
+shown next to the evidence that triggered it.
