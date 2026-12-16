@@ -6,7 +6,7 @@ export function Footer() {
 
   return (
     <footer className="relative z-[1] border-t border-toner">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-10">
+      <div className="page-frame flex flex-col gap-8 py-10 md:flex-row md:items-end md:justify-between">
         <div>
           <Wordmark className="text-[2.6rem]" />
           <p className="mt-3 max-w-[40ch] text-[0.95rem] leading-[1.55]">

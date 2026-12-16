@@ -5,7 +5,7 @@ export function Piles() {
   const { heading, intro, items } = home.piles;
 
   return (
-    <section id="piles" data-scene="piles" className="relative z-[1] px-5 py-28 md:px-10 md:py-40">
+    <section id="piles" data-scene="piles" className="page-frame relative z-[1] py-28 md:py-40">
       <h2 className="max-w-[16ch] text-[clamp(2.2rem,5.4vw,4.8rem)] leading-[0.98] font-semibold tracking-[-0.03em]">
         {heading}
       </h2>

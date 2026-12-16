@@ -3,7 +3,7 @@ import { Doodle } from './Doodles';
 
 export function Changes() {
   return (
-    <section id="changes" data-scene="changes" className="relative z-[1] px-5 py-28 md:px-10 md:py-40">
+    <section id="changes" data-scene="changes" className="page-frame relative z-[1] py-28 md:py-40">
       <h2 className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold tracking-[-0.015em]">{home.changesHeading}</h2>
 
       <div className="mt-12 grid gap-x-16 gap-y-16 md:mt-20 md:grid-cols-2 md:gap-y-28">

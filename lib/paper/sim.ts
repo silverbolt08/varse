@@ -21,7 +21,12 @@ export type Sheet = {
   seed: number;
 };
 
-export type Bounds = { w: number; h: number; floor: number };
+/**
+ * World extent the paper may use. `page` is the width of the page frame in
+ * world units, when the window is wider than the frame; scenes that line paper
+ * up with the copy use it instead of `w`.
+ */
+export type Bounds = { w: number; h: number; floor: number; page?: number };
 export type Wind = { x: number; y: number; strength: number; radius: number } | null;
 
 /** Where a scene wants sheet i: [x, y, z] or [x, y, z, rotation]. null leaves it free. */

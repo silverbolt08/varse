@@ -10,7 +10,7 @@ export function Close() {
     <section
       id="close"
       data-scene="close"
-      className="relative z-[1] flex min-h-[100svh] flex-col items-center justify-center px-5 py-28 text-center md:px-10"
+      className="page-frame relative z-[1] flex min-h-[100svh] flex-col items-center justify-center py-28 text-center"
     >
       <div className="w-full max-w-[640px] bg-white px-6 py-12 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] md:px-14 md:py-16">
         <h2 className="font-display text-[clamp(3.6rem,10vw,7.5rem)] leading-[0.86] uppercase">{headline}</h2>
