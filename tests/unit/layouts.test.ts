@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { STREAM_MAX, layoutFor, pageWidth, streamIndex, streamX } from '../../lib/scroll/layouts';
+import { STREAM_MAX, layoutFor, streamIndex } from '../../lib/scroll/layouts';
 import { createSheets, type Bounds } from '../../lib/paper/sim';
 
 const bounds: Bounds = { w: 5.2, h: 3.2, floor: 0 };
@@ -84,27 +84,5 @@ describe('streamAt', () => {
   it('finds nothing away from the stream', async () => {
     const { streamAt } = await import('../../lib/scroll/layouts');
     expect(streamAt(-1.5, 0, 0.5, bounds)).toBe(-1);
-  });
-});
-
-describe('the page frame', () => {
-  it('is the whole width up to 1440px, then stays 1440px wide', () => {
-    expect(pageWidth(10, 1280)).toBe(10);
-    expect(pageWidth(10, 1440)).toBe(10);
-    expect(pageWidth(10, 2880)).toBe(5);
-  });
-
-  it('keeps the old desk in the left half of the frame on an ultra-wide screen', () => {
-    const wide: Bounds = { w: 10.4, h: 3.2, floor: 0, page: 5.2 };
-    const target = layoutFor({ id: 'old-way', t: 0.3 }, COUNT, wide)!;
-    for (let i = 0; i < COUNT - 1; i++) {
-      const [x] = [...target(i, sheets[i])!];
-      expect(x).toBeGreaterThanOrEqual(-wide.page! / 2);
-      expect(x).toBeLessThanOrEqual(0);
-    }
-  });
-
-  it('runs the stream where the frame puts it, not where the window does', () => {
-    expect(streamX({ w: 10.4, h: 3.2, floor: 0, page: 5.2 })).toBeCloseTo(streamX({ w: 5.2, h: 3.2, floor: 0 }));
   });
 });

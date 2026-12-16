@@ -3,7 +3,7 @@ import { LostSheet } from '../components/work/LostSheet';
 
 export default function NotFound() {
   return (
-    <main className="page-frame relative z-[1] h-[100svh] overflow-hidden pt-32 md:pt-40">
+    <main className="relative z-[1] h-[100svh] overflow-hidden px-5 pt-32 md:px-10 md:pt-40">
       <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.4vw,5.6rem)] leading-[0.96] font-semibold tracking-[-0.035em]">
         This page fell behind the desk.
       </h1>

@@ -3,7 +3,7 @@
 import { Canvas } from '@react-three/fiber';
 import { useEffect, useRef, useState } from 'react';
 import type { Wind } from '../../lib/paper/sim';
-import { pageWidth, streamAt } from '../../lib/scroll/layouts';
+import { streamAt } from '../../lib/scroll/layouts';
 import { SPLIT_POOL } from '../../lib/stage/splitPool';
 import { canUseWebGL } from '../../lib/stage/webgl';
 import { rustle } from '../../lib/sound/engine';
@@ -75,9 +75,7 @@ export default function Stage() {
       const aspect = window.innerWidth / window.innerHeight;
       const x = ((e.clientX / window.innerWidth) * 2 - 1) * halfHeight * aspect;
       const y = -((e.clientY / window.innerHeight) * 2 - 1) * halfHeight;
-      const w = halfHeight * 2 * aspect * 0.98;
-      const bounds = { w, h: halfHeight * 2 * 0.98, floor: 0, page: pageWidth(w, window.innerWidth) };
-      const k = streamAt(x, y, scene.current.t, bounds);
+      const k = streamAt(x, y, scene.current.t, { w: halfHeight * 2 * aspect * 0.98, h: halfHeight * 2 * 0.98, floor: 0 });
       if (k < 0) return;
       forced.current.add(k);
       const stamp = SPLIT_POOL[k % SPLIT_POOL.length];

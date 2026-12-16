@@ -8,7 +8,7 @@ import { PAPER_KINDS } from '../../lib/paper/kinds';
 import { shadowFragment, shadowVertex, sheetFragment, sheetVertex } from '../../lib/paper/shaders';
 import { createSheets, stepSheets, type Bounds, type Target, type Vec3, type Wind } from '../../lib/paper/sim';
 import type { SceneState } from '../../lib/scroll/director';
-import { STREAM_MAX, STREAM_SCALE, layoutFor, pageWidth, streamIndex } from '../../lib/scroll/layouts';
+import { STREAM_MAX, STREAM_SCALE, layoutFor, streamIndex } from '../../lib/scroll/layouts';
 import { drawStampAtlas, STAMP_TILE } from '../../lib/paper/stampAtlas';
 import { atlasGrid } from '../../lib/paper/atlas';
 import { scheduleStamps } from '../../lib/stage/stampSchedule';
@@ -40,7 +40,6 @@ const RESCATTER_S = 1.1;
 
 export function PaperField({ count, wind, scene, forced }: Props) {
   const viewport = useThree((s) => s.viewport);
-  const cssWidth = useThree((s) => s.size.width);
   const sheetsRef = useRef<THREE.InstancedMesh>(null);
   const shadowsRef = useRef<THREE.InstancedMesh>(null);
   const [atlas, setAtlas] = useState<THREE.Texture | null>(null);
@@ -48,7 +47,6 @@ export function PaperField({ count, wind, scene, forced }: Props) {
   const bounds = useRef<Bounds>({ w: viewport.width, h: viewport.height, floor: 0 });
   bounds.current.w = viewport.width * 0.98;
   bounds.current.h = viewport.height * 0.98;
-  bounds.current.page = pageWidth(bounds.current.w, cssWidth);
 
   const sheets = useMemo(
     () => createSheets(count, SEED, { w: viewport.width, h: viewport.height, floor: 0 }, PAPER_KINDS.length),

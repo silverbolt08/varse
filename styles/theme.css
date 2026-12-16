@@ -16,21 +16,6 @@ html {
   background-color: var(--color-photocopy);
 }
 
-/*
- * The page frame. Nav, sections and footer all sit in it, so on any window
- * they start where the logo starts. The paper (lib/scroll/layouts.ts,
- * PAGE_MAX) uses the same width.
- */
-@utility page-frame {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 1440px;
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
-  }
-}
-
 body {
   background-color: var(--color-photocopy);
   color: var(--color-toner);

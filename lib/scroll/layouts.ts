@@ -21,17 +21,9 @@ export function streamIndex(i: number): number {
   return k < STREAM_MAX ? k : -1;
 }
 
-/** The page frame's widest, in CSS pixels. Matches `page-frame` in styles/theme.css. */
-export const PAGE_MAX = 1440;
-
-/** The page frame's width in world units, for a window `cssWidth` pixels wide. */
-export function pageWidth(worldWidth: number, cssWidth: number): number {
-  return worldWidth * Math.min(1, PAGE_MAX / cssWidth);
-}
-
 /** The stream's x position in world units. */
 export function streamX(bounds: Bounds): number {
-  return 0.24 * (bounds.page ?? bounds.w);
+  return 0.24 * bounds.w;
 }
 
 /** The stream index of the sheet under world point (x, y) at split progress t, or -1. */
@@ -66,15 +58,13 @@ export function layoutFor(scene: SceneState, count: number, bounds: Bounds): Tar
       return null;
 
     case 'old-way': {
-      // One overloaded desk in the left half of the page frame; late on, one
-      // sheet slips off unseen.
-      const p = bounds.page ?? w;
-      const cx = -0.26 * p;
+      // One overloaded desk on the left; late on, one sheet slips off unseen.
+      const cx = -0.26 * w;
       const cy = -0.02 * h;
       return (i) => {
-        if (i === count - 1 && t > 0.6) return put(cx + 0.1 * p, -h / 2 - 0.8, 0.05, 0.9);
+        if (i === count - 1 && t > 0.6) return put(cx + 0.1 * w, -h / 2 - 0.8, 0.05, 0.9);
         return put(
-          cx + (hash(i, 1) - 0.5) * 0.36 * p,
+          cx + (hash(i, 1) - 0.5) * 0.36 * w,
           cy + (hash(i, 2) - 0.5) * 0.55 * h,
           i * STACK,
           (hash(i, 3) - 0.5) * 0.9,

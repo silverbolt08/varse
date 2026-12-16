@@ -12,7 +12,7 @@ export function DecisionRecord() {
     <aside
       data-record
       style={{ '--n': 1 } as React.CSSProperties}
-      className="failure relative hidden w-[min(19vw,270px)] shrink-0 rotate-[2.5deg] bg-[#F8F8F5] p-5 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.55)] xl:block"
+      className="failure relative hidden w-[min(19vw,270px)] shrink-0 rotate-[2.5deg] bg-[#F8F8F5] p-5 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.55)] lg:block"
     >
       {/* A staple, top left. */}
       <span aria-hidden="true" className="absolute -top-[3px] left-5 h-[3px] w-9 bg-toner" />

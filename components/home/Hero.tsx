@@ -7,9 +7,9 @@ export function Hero() {
     <section
       id="hero"
       data-scene="hero"
-      className="page-frame relative z-[1] flex min-h-[100svh] flex-col justify-end pt-28 pb-10 md:pb-14"
+      className="relative z-[1] flex min-h-[100svh] flex-col justify-end px-5 pt-28 pb-10 md:px-10 md:pb-14"
     >
-      <h1 className="font-display max-w-[9ch] text-balance md:max-w-none text-[clamp(4.6rem,12.8vw,11.5rem)] leading-[0.84] tracking-[0.005em] uppercase">
+      <h1 className="font-display max-w-[9ch] md:max-w-none text-[clamp(4.6rem,12.8vw,15.5rem)] leading-[0.84] tracking-[0.005em] uppercase">
         {headline}
       </h1>
 

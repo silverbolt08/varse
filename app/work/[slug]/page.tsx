@@ -41,7 +41,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const copy = workCopy[entry.slug];
 
   return (
-    <main className="page-frame relative z-[1] pt-32 pb-28 md:pt-40">
+    <main className="relative z-[1] px-5 pt-32 pb-28 md:px-10 md:pt-40">
       <article className="mx-auto max-w-[1100px]">
         <p className="text-[1.05rem] font-semibold text-ballpoint">{pile.pile}</p>
         <h1 className="mt-3 max-w-[18ch] text-[clamp(2.4rem,5.8vw,5rem)] leading-[0.98] font-semibold tracking-[-0.035em]">
