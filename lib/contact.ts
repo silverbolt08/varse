@@ -5,12 +5,12 @@ export type Contact = {
 };
 
 /**
- * Placeholder until Varse supplies real details. `npm run check:placeholders`
- * fails while `isPlaceholder` is true, and the deploy workflow runs it before
- * publishing, so these cannot reach varse.tech unnoticed.
+ * The telephone is real (supplied 2026-12-16). The email is still the
+ * placeholder, so `isPlaceholder` stays true and `npm run check:placeholders`
+ * keeps failing until it is confirmed; the deploy only warns about it.
  */
 export const contact: Contact = {
-  telephone: '+00 0000 000000',
+  telephone: '+91 93100 77191',
   email: 'hello@varse.tech',
   isPlaceholder: true,
 };

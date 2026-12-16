@@ -6,6 +6,11 @@ describe('contact details', () => {
     expect(contact.telephone.length).toBeGreaterThan(0);
     expect(contact.email.length).toBeGreaterThan(0);
   });
+
+  it('carries the real Indian telephone number, dialable once spaces go', () => {
+    expect(contact.telephone).not.toBe('+00 0000 000000');
+    expect(contact.telephone.replace(/\s/g, '')).toBe('+919310077191');
+  });
 });
 
 describe('assertContactReady', () => {
