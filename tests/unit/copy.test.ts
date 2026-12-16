@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { figureAllowlist } from '../../lib/copy/figures';
 import { home } from '../../lib/copy/home';
 import { process } from '../../lib/copy/process';
-import { workCopy } from '../../lib/copy/work';
+import { pileFor, workCopy, workIndex } from '../../lib/copy/work';
+import { cases } from '../../lib/content/cases';
 
 /** Every string in a value, depth first. */
 function strings(value: unknown): string[] {
@@ -12,7 +13,7 @@ function strings(value: unknown): string[] {
   return [];
 }
 
-const allCopy = [...strings(home), ...strings(process), ...strings(workCopy)];
+const allCopy = [...strings(home), ...strings(process), ...strings(workCopy), ...strings(workIndex), ...cases.map((c) => pileFor(c.slug)).flatMap(strings)];
 
 describe('home copy', () => {
   it('leads with the approved hero line', () => {
@@ -38,8 +39,8 @@ describe('home copy', () => {
     ]);
   });
 
-  it('runs the piles Argus, Prism, Sommelier, Sarathi', () => {
-    expect(home.piles.items.map((p) => p.slug)).toEqual(['argus', 'prism', 'sommelier', 'sarathi']);
+  it('runs the piles Argus, Prism, Sommelier, Sarathi, then the four added after', () => {
+    expect(home.piles.items.map((p) => p.slug)).toEqual(['argus', 'prism', 'sommelier', 'sarathi', 'picasso', 'gravity-os', 'kubera', 'hestia']);
   });
 
   it('never ends button text with an arrow', () => {
@@ -49,7 +50,9 @@ describe('home copy', () => {
 
 describe('work copy', () => {
   it('covers every system with an old way and what it proves', () => {
-    for (const slug of ['argus', 'prism', 'sommelier', 'sarathi'] as const) {
+    for (const { slug } of cases) {
+      expect(pileFor(slug).pile.trim().length, slug).toBeGreaterThan(0);
+      expect(pileFor(slug).problem.trim().length, slug).toBeGreaterThan(0);
       expect(workCopy[slug].oldWay.trim().length).toBeGreaterThan(0);
       expect(workCopy[slug].proves.trim().length).toBeGreaterThan(0);
     }

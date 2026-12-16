@@ -55,6 +55,18 @@ const ROUTES = [
   '/work/argus/',
   '/work/sommelier/',
   '/work/sarathi/',
+  '/work/picasso/',
+  '/work/gravity-os/',
+  '/work/kubera/',
+  '/work/hestia/',
+  '/work/rorschach/',
+  '/work/crescendo/',
+  '/work/metronome/',
+  '/work/echo/',
+  '/work/herald/',
+  '/work/janus/',
+  '/work/daedalus/',
+  '/work/atlas/',
 ];
 
 for (const route of ROUTES) {

@@ -10,6 +10,18 @@ const EXPECTED = [
   'https://varse.tech/work/argus/',
   'https://varse.tech/work/sommelier/',
   'https://varse.tech/work/sarathi/',
+  'https://varse.tech/work/picasso/',
+  'https://varse.tech/work/gravity-os/',
+  'https://varse.tech/work/kubera/',
+  'https://varse.tech/work/hestia/',
+  'https://varse.tech/work/rorschach/',
+  'https://varse.tech/work/crescendo/',
+  'https://varse.tech/work/metronome/',
+  'https://varse.tech/work/echo/',
+  'https://varse.tech/work/herald/',
+  'https://varse.tech/work/janus/',
+  'https://varse.tech/work/daedalus/',
+  'https://varse.tech/work/atlas/',
 ];
 
 describe('site metadata', () => {

@@ -1,0 +1,19 @@
+An announcement goes out to several platforms, copied by hand into each one. A
+broken link or a post that failed silently is noticed late, if at all.
+
+Herald takes one short message with one call to action and publishes it to
+every configured platform at once, then reports back for each one: the post’s
+address, whether it is publicly reachable, and when it went up.
+
+## What code decides
+
+Nothing is posted until the message passes its checks. It must contain exactly
+one link, using http or https, to a real public address: private addresses and
+links carrying passwords are refused. The caller cannot choose the platforms; the
+service posts to every one it has credentials for. Each platform’s result is
+reported separately, so one failure never hides another’s success.
+
+## On the brief
+
+Herald was built to a brief set by someone else, keeping the response shape it
+asked for.

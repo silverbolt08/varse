@@ -178,6 +178,10 @@ html[data-entrance-played] [data-entrance] {
   background: transparent;
   outline: none;
   border: 1.5px solid var(--color-ballpoint);
+  /* A photocopy edge either side, so the ring still shows on a blue button. */
+  box-shadow:
+    0 0 0 1.5px var(--color-photocopy),
+    inset 0 0 0 1.5px var(--color-photocopy);
 }
 .cursor[data-over='link'] .cursor-fan,
 .cursor[data-over='link'] .cursor-stamp {

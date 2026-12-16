@@ -2,9 +2,10 @@ import { expect, test } from '@playwright/test';
 import { cases } from '../../lib/content/cases';
 import { stampsFor } from '../../lib/stamps';
 
-const ORDER = ['argus', 'prism', 'sommelier', 'sarathi'];
+const HOME = ['argus', 'prism', 'sommelier', 'sarathi', 'picasso', 'gravity-os', 'kubera', 'hestia'];
+const ORDER = [...HOME, ...['rorschach', 'crescendo', 'metronome', 'echo', 'herald', 'janus', 'daedalus', 'atlas']];
 
-test('the work index lists the four piles in order', async ({ page }) => {
+test('the work index lists every pile in order', async ({ page }) => {
   await page.goto('/work/');
   await expect(page.locator('h1')).toHaveCount(1);
   const hrefs = await page.$$eval('[data-pile] a', (links) => links.map((a) => a.getAttribute('href')));
@@ -19,7 +20,7 @@ for (const entry of cases) {
 
     test('has one title and the factual attribution', async ({ page }) => {
       await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('[data-attribution]')).toHaveText(/^Built (for|against|independently)/);
+      await expect(page.locator('[data-attribution]')).toHaveText(/^Built (for|against|independently|to an outside brief)/);
     });
 
     test('prints at least three of its own real stamps', async ({ page }) => {
@@ -53,5 +54,14 @@ test('Argus links to its live deployment', async ({ page }) => {
 test('the home piles link to the work pages', async ({ page }) => {
   await page.goto('/');
   const hrefs = await page.$$eval('#piles [data-pile] a', (links) => links.map((a) => a.getAttribute('href')));
-  expect(hrefs).toEqual(ORDER.map((slug) => `/work/${slug}/`));
+  expect(hrefs).toEqual(HOME.map((slug) => `/work/${slug}/`));
+});
+
+test('every pile on the work index carries its own drawing', async ({ page }) => {
+  await page.goto('/work/');
+  const arts = await page.$$eval('[data-pile] [data-art]', (els) => els.map((el) => el.getAttribute('data-art')));
+  expect(arts).toEqual(ORDER);
+  // Each drawing is its own, not a shared placeholder.
+  const marks = await page.$$eval('[data-pile] [data-art]', (els) => els.map((el) => el.innerHTML));
+  expect(new Set(marks).size).toBe(ORDER.length);
 });

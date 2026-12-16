@@ -4,12 +4,23 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Argus from '../../../content/cases/argus.mdx';
 import Prism from '../../../content/cases/prism.mdx';
-import Sarathi from '../../../content/cases/sarathi.mdx';
 import Sommelier from '../../../content/cases/sommelier.mdx';
+import Sarathi from '../../../content/cases/sarathi.mdx';
+import Picasso from '../../../content/cases/picasso.mdx';
+import GravityOs from '../../../content/cases/gravity-os.mdx';
+import Kubera from '../../../content/cases/kubera.mdx';
+import Hestia from '../../../content/cases/hestia.mdx';
+import Rorschach from '../../../content/cases/rorschach.mdx';
+import Crescendo from '../../../content/cases/crescendo.mdx';
+import Metronome from '../../../content/cases/metronome.mdx';
+import Echo from '../../../content/cases/echo.mdx';
+import Herald from '../../../content/cases/herald.mdx';
+import Janus from '../../../content/cases/janus.mdx';
+import Daedalus from '../../../content/cases/daedalus.mdx';
+import Atlas from '../../../content/cases/atlas.mdx';
 import { StampCard } from '../../../components/work/StampCard';
 import { caseBySlug, cases, type CaseSlug } from '../../../lib/content/cases';
-import { home } from '../../../lib/copy/home';
-import { workCopy } from '../../../lib/copy/work';
+import { pileFor, workCopy } from '../../../lib/copy/work';
 import { stampsFor } from '../../../lib/stamps';
 
 const BODIES: Record<CaseSlug, (props: MDXProps) => React.JSX.Element> = {
@@ -17,6 +28,18 @@ const BODIES: Record<CaseSlug, (props: MDXProps) => React.JSX.Element> = {
   prism: Prism,
   sommelier: Sommelier,
   sarathi: Sarathi,
+  picasso: Picasso,
+  'gravity-os': GravityOs,
+  kubera: Kubera,
+  hestia: Hestia,
+  rorschach: Rorschach,
+  crescendo: Crescendo,
+  metronome: Metronome,
+  echo: Echo,
+  herald: Herald,
+  janus: Janus,
+  daedalus: Daedalus,
+  atlas: Atlas,
 };
 
 const TILTS = [-2.5, 1.5, -1, 2, -1.8, 1];
@@ -37,7 +60,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const entry = caseBySlug(slug);
   if (!entry) notFound();
   const Body = BODIES[entry.slug];
-  const pile = home.piles.items.find((p) => p.slug === entry.slug)!;
+  const pile = pileFor(entry.slug);
   const copy = workCopy[entry.slug];
 
   return (
@@ -96,7 +119,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
         <p className="mt-16">
           <Link href="/work/" className="font-semibold underline underline-offset-4">
-            All four piles
+            Every pile we’ve cleared
           </Link>
         </p>
       </article>

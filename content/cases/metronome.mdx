@@ -1,0 +1,19 @@
+A conveyor line needs three numbers: how many things went past, how fast each
+one moved, and how fast the belt is running. Hand counts drift, and simple
+sensors count two touching boxes as one or one box twice.
+
+Metronome reads all three from a single, fixed, off-angle camera.
+
+## What code decides
+
+Each physical object is counted once, when it crosses a line on the belt. A
+fragment of an object already counted is not counted again, and an object that
+crosses back upstream is logged as a reversal. The belt’s state is tracked as
+running, slowing, stopped or reversing, so a stopped belt reads as stopped
+rather than as a guess.
+
+## On the evidence
+
+It was checked against footage counted by hand and against a simulator with
+stops, reversals and hands reaching in. The README says plainly which conditions
+the real footage did not include.

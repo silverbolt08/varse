@@ -1,0 +1,13 @@
+A vision model can describe a chart fluently and still read it wrong. Most
+teams find out the way their users do.
+
+Rorschach builds controlled tests. From a seed it generates the rows behind a
+dashboard, renders the dashboard as an image with Picasso, and asks a vision
+model a question that can only be answered by reading it properly.
+
+## What code decides and what the model does
+
+The model only looks at the image. The right answer is computed from the rows,
+and code marks the reply correct, incorrect or malformed, with the rows shown as
+evidence. Matched variants change only the layout, or only the data, so a model
+that guesses from position rather than reading the numbers is caught.

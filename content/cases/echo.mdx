@@ -1,0 +1,14 @@
+When a new product arrives there is no labelled data and no detector trained to
+find it. Counting it on a shelf falls back to someone’s eyes.
+
+Echo finds every instance of a product in a photo from one example box per
+product, using classical computer vision only. There is no training step and no
+pre-trained network, so it runs on a laptop processor.
+
+## What code decides
+
+A region of the photo is accepted as the product only if all of its tests pass:
+its colour is closer to this product’s example than to any other’s, its size is
+within range of the example, it is compact, and it is not much longer than the
+example. A look-alike of the right colour and the wrong shape is rejected, and
+the program can print why it kept or rejected every candidate.

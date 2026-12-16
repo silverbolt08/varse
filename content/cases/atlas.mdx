@@ -1,0 +1,18 @@
+A warehouse register kept after the fact drifts from the floor. Two pallets get
+booked into one place, and nobody can say where something was last week.
+
+Atlas runs a warehouse floor with one transfer point and a grid of storage
+locations. Technicians load and unload pallets, auditors see occupancy and its
+history, and administrators manage who can do what.
+
+## What code decides
+
+Every change to stock goes through one module of business rules, and each one is
+safe when requests arrive at the same moment. A location holds one pallet. The
+transfer point stores nothing. A pallet cannot be unloaded from an empty
+location. Every move is kept, so the history can be read back for any day.
+
+## On the brief
+
+Atlas was built to a brief set by someone else, as a separate interface and
+service.

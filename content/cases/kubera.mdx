@@ -1,0 +1,15 @@
+Every vendor invoice raises the same questions. Is this vendor known? Does the
+invoice match a purchase order that is still open? Were the goods received? Has
+it been paid before? Have the bank details changed?
+
+Kubera takes the invoice PDF and answers each of those questions, step by
+visible step, ending in one decision: approve, hold for review, or reject.
+
+## What code decides and what the model does
+
+The model transcribes the invoice. Everything after that is code: arithmetic and
+date checks, a match against the vendor file, a match against the purchase order
+and the goods received, and a duplicate check. The decision follows a fixed
+priority with no AI in it. Any rule that rejects wins; otherwise any rule that
+holds; otherwise the invoice is approved. People review only the exceptions, and
+each one arrives with the rules that stopped it.

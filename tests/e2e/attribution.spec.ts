@@ -28,7 +28,7 @@ for (const route of ROUTES) {
     test('states attribution in the factual built-for form', async ({ page }) => {
       await expect(page.locator('h1')).toBeVisible();
       const body = await page.locator('body').innerText();
-      expect(body).toMatch(/Built (for|against|independently)\b/);
+      expect(body).toMatch(/Built (for|against|independently|to an outside brief)\b/);
     });
   });
 }

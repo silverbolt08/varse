@@ -1,0 +1,20 @@
+A request for quotation is meant to find the best price fairly. Run by email,
+deadlines move, late bids are argued over, and the record of what happened is
+whatever someone wrote down.
+
+Crescendo runs it as a reverse auction. Suppliers bid openly and keep
+undercutting each other, rankings update live, and late activity extends the
+auction up to a hard deadline.
+
+## What code decides
+
+There is no model here; this is the kind of system that carries the rules
+around one. Every auction rule lives in one pure module with exhaustive tests. A
+supplier may only lower their own price. A change in the lead near the close
+extends it. The forced close can never be crossed, and a forced close set before
+the normal close is refused by the form, the server and the database alike.
+
+## On the brief
+
+Crescendo was built to a brief set by someone else, with the design documents it
+asked for.

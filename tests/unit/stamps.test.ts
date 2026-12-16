@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { CaseSlug } from '../../lib/content/cases';
+import { caseBySlug, cases, type CaseSlug } from '../../lib/content/cases';
 import { STAMP_INK, stamps, stampsFor } from '../../lib/stamps';
 
-const SYSTEMS: CaseSlug[] = ['argus', 'prism', 'sommelier', 'sarathi'];
+const SYSTEMS: CaseSlug[] = cases.map((entry) => entry.slug);
 
 describe('the stamp dataset', () => {
   it('names the repository and file every stamp comes from', () => {
     for (const stamp of stamps) {
-      expect(stamp.source.repo).toMatch(/^silverbolt08\/(Argus|Prism|Sommelier|Sarathi)$/);
-      expect(stamp.source.repo.split('/')[1].toLowerCase()).toBe(stamp.system);
+      expect(stamp.source.repo, stamp.id).toBe(caseBySlug(stamp.system)!.repo);
       expect(stamp.source.path.trim().length).toBeGreaterThan(0);
     }
   });

@@ -1,0 +1,18 @@
+Changes to a junction are usually decided on judgement and tested by building
+them. A flyover closure or a new signal timing can only be undone at cost.
+
+Daedalus simulates traffic car by car on real road networks, with junctions,
+signals, flyovers and roads of different widths, and lets anyone set up a
+scenario and compare runs side by side.
+
+## What code decides
+
+The engine’s rules are explicit. A car joins a road only once the gap is safe.
+Closed roads are never routed through. A car too close to stop when the light
+changes goes through rather than braking hard. The engine is checked against
+traffic-flow theory and standard capacity figures.
+
+## On the data
+
+The junction modelled is a real one, built from open map data. The traffic
+demand on it is synthetic and labelled as such.

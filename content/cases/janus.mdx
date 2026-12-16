@@ -1,0 +1,14 @@
+Before an app can connect to a provider like Google or Slack for real users, its
+OAuth app may need to pass a review. How long that takes, and what it demands,
+is scattered across documentation and old forum threads.
+
+Janus gives a developer that answer as a guide, with a research agent that
+writes a new one for any app they name.
+
+## What code decides and what the model does
+
+The model searches and writes. Every claim carries an evidence grade, from
+hands-on testing down to inferred or unknown, with its quote and source. Code,
+not the model, checks each quote against the text of the page it came from, and
+a quote that is not there is marked unverified. A topic with no evidence is
+listed as unknown rather than filled in.

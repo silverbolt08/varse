@@ -78,9 +78,9 @@ export const home: HomeCopy = {
   ],
 
   piles: {
-    heading: 'Four piles we’ve already cleared.',
+    heading: 'Eight piles we’ve already cleared.',
     intro:
-      'We sell the service, not a product. These are systems we built in hackathon programmes and on our own, each for a different pile. They’re here to show what we can do with yours.',
+      'We sell the service, not a product. These are systems we built in hackathon programmes, to outside briefs and on our own, each for a different pile. They’re here to show what we can do with yours.',
     items: [
       {
         slug: 'argus',
@@ -101,6 +101,26 @@ export const home: HomeCopy = {
         slug: 'sarathi',
         pile: 'The sign-up documents',
         problem: 'Getting a small business from “which plan?” to activated, in Hindi or English.',
+      },
+      {
+        slug: 'picasso',
+        pile: 'The monthly numbers',
+        problem: 'Turning a sheet of figures into a dashboard where the chart that matters most comes first.',
+      },
+      {
+        slug: 'gravity-os',
+        pile: 'The content calendar',
+        problem: 'Writing posts for every platform from one brief, and keeping the weak drafts from going out.',
+      },
+      {
+        slug: 'kubera',
+        pile: 'The invoice queue',
+        problem: 'Deciding whether a vendor’s invoice is paid, held or sent back, and saying why.',
+      },
+      {
+        slug: 'hestia',
+        pile: 'The front desk',
+        problem: 'Giving every arriving guest a clean room that suits them, and answering them without overpromising.',
       },
     ],
   },
