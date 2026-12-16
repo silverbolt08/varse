@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { home } from '../../lib/copy/home';
+import { DecisionRecord } from './DecisionRecord';
 
 /**
  * The old way, pinned while the paper piles onto one desk on the left. Each
@@ -15,17 +16,20 @@ export function OldWay() {
           {heading}
         </h2>
 
-        <ul className="mt-10 flex flex-col gap-4 md:mt-12 md:gap-5">
-          {failures.map((failure, i) => (
-            <li
-              key={failure}
-              style={{ '--n': i } as CSSProperties}
-              className="failure max-w-[19ch] border-l-4 border-stamp pl-5 text-[clamp(1.5rem,2.5vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.02em]"
-            >
-              {failure}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10 flex items-start justify-between gap-10 md:mt-12">
+          <ul className="flex flex-col gap-4 md:gap-5">
+            {failures.map((failure, i) => (
+              <li
+                key={failure}
+                style={{ '--n': i } as CSSProperties}
+                className="failure max-w-[19ch] border-l-4 border-stamp pl-5 text-[clamp(1.5rem,2.5vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.02em]"
+              >
+                {failure}
+              </li>
+            ))}
+          </ul>
+          <DecisionRecord />
+        </div>
 
         <p className="mt-10 max-w-[50ch] text-[1.0625rem] leading-[1.6] md:mt-12">{statement}</p>
       </div>

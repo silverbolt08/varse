@@ -218,7 +218,8 @@ export function PaperField({ count, wind, scene, forced }: Props) {
       sm[o + 8] = 0; sm[o + 9] = 0; sm[o + 10] = 1; sm[o + 11] = 0;
       sm[o + 12] = s.p[0] + 0.012 + height * 0.18;
       sm[o + 13] = s.p[1] - 0.02 - height * 0.26;
-      sm[o + 14] = s.p[2] - height - 0.0003;
+      // Just beneath its own sheet: a shadow can only fall on paper lower down.
+      sm[o + 14] = s.p[2] - 0.0003;
       sm[o + 15] = 1;
 
       curlArr[i] = s.curl;

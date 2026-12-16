@@ -39,3 +39,23 @@ test('nothing overflows on a phone', async ({ page }) => {
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(375);
 });
+
+test('the old way shows a decision record with the reason left blank', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const record = page.locator('#old-way [data-record]');
+  await expect(record).toBeVisible();
+  await expect(record).toContainText(home.oldWay.record.reason);
+});
+
+test('each change on the desk has its own doodle', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('#changes article [data-doodle]')).toHaveCount(home.changes.length);
+});
+
+test('each pile carries its own artwork', async ({ page }) => {
+  await page.goto('/');
+  const arts = await page.$$eval('#piles [data-pile] [data-art]', (els) => els.map((el) => el.getAttribute('data-art')));
+  expect(arts).toEqual(home.piles.items.map((item) => item.slug));
+});

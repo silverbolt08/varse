@@ -6,7 +6,13 @@ import type { CaseSlug } from '../content/cases';
  */
 export type HomeCopy = {
   hero: { headline: string; sub: string; cta: string };
-  oldWay: { heading: string; failures: string[]; statement: string };
+  oldWay: {
+    heading: string;
+    failures: string[];
+    statement: string;
+    /** A blank decision record: the call was made, the reason never written. */
+    record: { title: string; fields: { label: string; entry: string }[]; reason: string };
+  };
   split: { heading: string; body: string };
   changesHeading: string;
   changes: { heading: string; body: string }[];
@@ -36,6 +42,14 @@ export const home: HomeCopy = {
     ],
     statement:
       'Today this work is done by someone reading things and making calls that leave no record of why. Slowness is what you notice. The inconsistency and the missing record are what cost you.',
+    record: {
+      title: 'Decision record',
+      fields: [
+        { label: 'Case', entry: 'New supplier' },
+        { label: 'Decision', entry: 'Approved' },
+      ],
+      reason: 'Reason for decision',
+    },
   },
 
   split: {

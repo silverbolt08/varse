@@ -2,14 +2,13 @@ import Link from 'next/link';
 import { caseBySlug, type CaseSlug } from '../../lib/content/cases';
 import { home } from '../../lib/copy/home';
 import { STAMP_INK, stampsFor } from '../../lib/stamps';
-
-/** Greeked line widths for the paperwork texture, as percentages. */
-const LINES = [92, 78, 86, 64, 90, 72, 81, 58, 88, 69];
+import { PileArt } from './PileArt';
 
 /**
- * A stack of paper for one pile. The top sheet names the problem; hovering or
- * focusing lifts it to show the sheet beneath, stamped with one of the
- * system's real rules. The system comes second, as the proof.
+ * A stack of paper for one pile. The top sheet names the problem, with a
+ * drawing after the system's name; hovering or focusing lifts it to show the
+ * sheet beneath, stamped with one of the system's real rules. The system comes
+ * second, as the proof.
  */
 export function PileStack({ slug, size = 'home' }: { slug: CaseSlug; size?: 'home' | 'index' }) {
   const item = home.piles.items.find((p) => p.slug === slug)!;
@@ -42,11 +41,7 @@ export function PileStack({ slug, size = 'home' }: { slug: CaseSlug; size?: 'hom
               {item.pile}
             </span>
             <span className="mt-3 text-[1rem] leading-[1.5]">{item.problem}</span>
-            <span aria-hidden="true" className="mt-5 flex flex-col gap-[9px] opacity-60">
-              {LINES.slice(0, big ? 10 : 6).map((w, i) => (
-                <span key={i} className="block h-[5px] bg-toner/70" style={{ width: `${w}%` }} />
-              ))}
-            </span>
+            <PileArt slug={slug} className="mt-4 block min-h-0 w-full flex-1" />
             <span className="mt-auto pt-5 text-[0.88rem] leading-[1.45]">
               <span className="font-semibold text-ballpoint">{capitalise(slug)}</span>
               <span className="mt-1 block">{entry.programme}</span>

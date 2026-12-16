@@ -18,9 +18,12 @@ export const sheetVertex = /* glsl */ `
   void main() {
     vec3 pos = position;
     // Bend along the sheet's length; a little twist across it so it reads as paper.
+    // Paper on a pile can only curl upward. Bending down sank the sheet under
+    // its own contact shadow and greyed it whenever the fan moved it.
     float along = uv.y;
-    pos.z += aCurl * along * along * 0.22;
-    pos.z += aCurl * (uv.x - 0.5) * along * 0.06;
+    float lift = abs(aCurl);
+    pos.z += lift * along * along * 0.22;
+    pos.z += lift * (aCurl > 0.0 ? uv.x : 1.0 - uv.x) * along * 0.06;
 
     vAtlasUv = aUv.xy + uv * aUv.zw;
     vLocal = uv;
@@ -58,8 +61,9 @@ export const sheetFragment = /* glsl */ `
     vec2 d = min(vLocal, 1.0 - vLocal);
     float edge = smoothstep(0.0, 0.012, min(d.x * 1.414, d.y));
     paper = mix(vec3(0.62, 0.635, 0.64), paper, edge);
-    // The curl catches or loses the light.
-    paper *= 1.0 - abs(vShade) * 0.55 + max(vShade, 0.0) * 0.08;
+    // The curl catches the light a touch. Kept faint: a stronger term turned
+    // every moving sheet grey.
+    paper *= 1.0 - abs(vShade) * 0.08 + max(vShade, 0.0) * 0.05;
 
     // The stamp: uneven ink, lighter at the ends, a few degrees off true.
     if (vStamp.y > 0.001) {
@@ -101,10 +105,13 @@ export const shadowFragment = /* glsl */ `
   varying float vLift;
 
   void main() {
-    // Soft rectangle: the higher the sheet, the softer and fainter its shadow.
-    float soft = 0.06 + vLift * 0.5;
+    // Soft rectangle for a sheet lying on the pile. Once a sheet lifts, its
+    // shadow spreads and fades out fast, so a sheet in flight does not drag a
+    // grey box across the paper beneath it.
+    float soft = 0.08 + vLift * 1.2;
     vec2 d = min(vLocal, 1.0 - vLocal);
     float a = smoothstep(0.0, soft, d.x) * smoothstep(0.0, soft, d.y);
-    gl_FragColor = vec4(0.0, 0.0, 0.0, a * (0.2 - min(vLift, 0.6) * 0.18));
+    float fade = 1.0 - smoothstep(0.0, 0.12, vLift);
+    gl_FragColor = vec4(0.0, 0.0, 0.0, a * 0.16 * fade);
   }
 `;
